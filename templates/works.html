@@ -66,13 +66,17 @@
         <section class="works-exercises page-shell" id="exercises">
             <div class="section-heading">
                 <div><div class="eyebrow"><span class="eyebrow-line"></span> COURSEWORK / INTERACTIVE EXERCISES</div><h2>Practice in the<br><span>browser.</span></h2></div>
-                <p>Small Flask exercises for practicing input handling, formulas, and basic data structures. These are learning demos, separate from the featured team projects.</p>
+                <p>Small browser exercises for practicing input handling, formulas, expressions, and data structures. These are learning demos, separate from the featured team projects.</p>
             </div>
             <div class="exercise-grid">
-                <a class="exercise-card" href="{{ url_for('string_converter') }}"><span class="exercise-index">LAB / 01</span><h3>String to uppercase</h3><p>Convert entered text to uppercase.</p><span class="exercise-open">OPEN EXERCISE ↗</span></a>
-                <a class="exercise-card" href="{{ url_for('acircle') }}"><span class="exercise-index">LAB / 02</span><h3>Circle area</h3><p>Calculate area using π × r².</p><span class="exercise-open">OPEN EXERCISE ↗</span></a>
-                <a class="exercise-card" href="{{ url_for('atriangle') }}"><span class="exercise-index">LAB / 03</span><h3>Triangle area</h3><p>Calculate area using base × height ÷ 2.</p><span class="exercise-open">OPEN EXERCISE ↗</span></a>
-                <a class="exercise-card" href="{{ url_for('linkedlist') }}"><span class="exercise-index">LAB / 04</span><h3>Linked list manager</h3><p>Add, view, and remove list items.</p><span class="exercise-open">OPEN EXERCISE ↗</span></a>
+                <a class="exercise-card" href="{{ url_for('calculators.string_converter') }}"><span class="exercise-index">LAB / 01</span><h3>String to uppercase</h3><p>Convert entered text to uppercase.</p><span class="exercise-open">OPEN EXERCISE ↗</span></a>
+                <a class="exercise-card" href="{{ url_for('calculators.acircle') }}"><span class="exercise-index">LAB / 02</span><h3>Circle area</h3><p>Calculate area using π × r².</p><span class="exercise-open">OPEN EXERCISE ↗</span></a>
+                <a class="exercise-card" href="{{ url_for('calculators.atriangle') }}"><span class="exercise-index">LAB / 03</span><h3>Triangle area</h3><p>Calculate area using base × height ÷ 2.</p><span class="exercise-open">OPEN EXERCISE ↗</span></a>
+                <a class="exercise-card" href="{{ url_for('structures.linkedlist') }}"><span class="exercise-index">LAB / 04</span><h3>Linked list manager</h3><p>Add, view, and remove list items.</p><span class="exercise-open">OPEN EXERCISE ↗</span></a>
+                <a class="exercise-card" href="{{ url_for('structures.queue_deque') }}"><span class="exercise-index">LAB / 05</span><h3>Queue &amp; deque visualizer</h3><p>Enqueue, dequeue, and work from either end of a deque.</p><span class="exercise-open">OPEN EXERCISE ↗</span></a>
+                <a class="exercise-card" href="{{ url_for('expressions.infix_postfix') }}"><span class="exercise-index">LAB / 06</span><h3>Infix to postfix</h3><p>Convert expressions while respecting operator precedence.</p><span class="exercise-open">OPEN EXERCISE ↗</span></a>
+                <a class="exercise-card" href="{{ url_for('structures.tree_visualizer') }}"><span class="exercise-index">LAB / 07</span><h3>Tree visualizer</h3><p>Create general, binary, expression, or binary search trees, then search and traverse them.</p><span class="exercise-open">OPEN EXERCISE ↗</span></a>
+                <a class="exercise-card" href="{{ url_for('sorting.sorting_lab') }}"><span class="exercise-index">LAB / 08</span><h3>Sorting lab</h3><p>Compare sorting times and watch four algorithms sort a list.</p><span class="exercise-open">OPEN EXERCISE ↗</span></a>
             </div>
         </section>
     </main>

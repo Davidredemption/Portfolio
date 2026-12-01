@@ -7,17 +7,20 @@
     <title>Profile // David Anthony P. Cruz</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-<body>
-    <nav>
-        <ul>
-            <li><a href="/">Home</a></li>
-            <li><a href="/profile" aria-current="page">Profile</a></li>
-            <li><a href="/works">Works</a></li>
-            <li><a href="/contact">Contact</a></li>
-        </ul>
+<body class="home-page profile-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <nav class="site-nav" aria-label="Main navigation">
+        <a class="nav-brand" href="/" aria-label="Portfolio home"><span class="brand-mark">D</span><span>DAVID<span class="brand-muted">.DEV</span></span></a>
+        <div class="nav-links">
+            <a href="/">Overview</a>
+            <a class="active" href="/profile" aria-current="page">Profile</a>
+            <a href="/works">Works</a>
+            <a href="/contact">Contact</a>
+        </div>
+        <a class="nav-status" href="/contact"><span class="status-dot"></span> COMPUTER ENGINEERING / STUDENT</a>
     </nav>
 
-    <main class="container">
+    <main id="main" class="container">
         <div class="card">
             <div class="profile-section">
                 <div>
@@ -50,29 +53,6 @@
                 </div>
             </div>
 
-            <section class="profile-detail-section">
-                <div class="eyebrow"><span class="eyebrow-line"></span> EDUCATION</div>
-                <div class="profile-timeline">
-                    <article class="timeline-entry timeline-current">
-                        <span class="timeline-period">CURRENT</span>
-                        <div><h3>Polytechnic University of the Philippines — Sta. Mesa</h3><p>Bachelor of Science in Computer Engineering · BSCpE 2-1 · 2nd Year</p></div>
-                        <span class="timeline-status">IN PROGRESS</span>
-                    </article>
-                    <article class="timeline-entry">
-                        <span class="timeline-period">2023 — PRE-PUP</span>
-                        <div><h3>City of Mandaluyong Science High School</h3><p>Consistent Honors Student · HIV 101 Video Making Contest Awardee</p></div>
-                    </article>
-                    <article class="timeline-entry">
-                        <span class="timeline-period">2022 — 2023</span>
-                        <div><h3>Eulogio Rodriguez Integrated School</h3><p>Consistent Honors Student</p></div>
-                    </article>
-                    <article class="timeline-entry">
-                        <span class="timeline-period">2019 — 2022</span>
-                        <div><h3>Maranatha Christian Academy</h3><p>Consistent Honors Student</p></div>
-                    </article>
-                </div>
-            </section>
-
             <div class="profile-columns">
                 <section class="profile-detail-section">
                     <div class="eyebrow"><span class="eyebrow-line"></span> SKILLS &amp; QUALITIES</div>
@@ -100,6 +80,29 @@
                     </ul>
                 </section>
             </div>
+
+            <section class="profile-detail-section">
+                <div class="eyebrow"><span class="eyebrow-line"></span> EDUCATION</div>
+                <div class="profile-timeline">
+                    <article class="timeline-entry timeline-current">
+                        <span class="timeline-period">CURRENT</span>
+                        <div><h3>Polytechnic University of the Philippines — Sta. Mesa</h3><p>Bachelor of Science in Computer Engineering · BSCpE 2-1 · 2nd Year</p></div>
+                        <span class="timeline-status">IN PROGRESS</span>
+                    </article>
+                    <article class="timeline-entry">
+                        <span class="timeline-period">2023 — PRE-PUP</span>
+                        <div><h3>City of Mandaluyong Science High School</h3><p>Consistent Honors Student · HIV 101 Video Making Contest Awardee</p></div>
+                    </article>
+                    <article class="timeline-entry">
+                        <span class="timeline-period">2022 — 2023</span>
+                        <div><h3>Eulogio Rodriguez Integrated School</h3><p>Consistent Honors Student</p></div>
+                    </article>
+                    <article class="timeline-entry">
+                        <span class="timeline-period">2019 — 2022</span>
+                        <div><h3>Maranatha Christian Academy</h3><p>Consistent Honors Student</p></div>
+                    </article>
+                </div>
+            </section>
         </div>
     </main>
 </body>

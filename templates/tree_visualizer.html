@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tree Visualizer // David Anthony P. Cruz</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="home-page exercise-page">
+    {% macro render_bst(node, highlighted_id) -%}
+    <div class="tree-node-wrap">
+        <span class="tree-node{% if node.id == highlighted_id %} is-match{% endif %}">{{ "%g"|format(node.value) }}</span>
+        {% if node.left or node.right %}
+        <ul class="tree-children bst-children">
+            {% if node.left %}<li class="tree-branch">{{ render_bst(node.left, highlighted_id) }}</li>{% endif %}
+            {% if node.right %}<li class="tree-branch">{{ render_bst(node.right, highlighted_id) }}</li>{% endif %}
+        </ul>
+        {% endif %}
+    </div>
+    {%- endmacro %}
+    {% macro render_binary(node, highlighted_id) -%}
+    <div class="tree-node-wrap">
+        <span class="tree-node{% if node.id == highlighted_id %} is-match{% endif %}">{{ node.value }}</span>
+        {% if node.left or node.right %}
+        <ul class="tree-children bst-children">
+            {% if node.left %}<li class="tree-branch">{{ render_binary(node.left, highlighted_id) }}</li>{% endif %}
+            {% if node.right %}<li class="tree-branch">{{ render_binary(node.right, highlighted_id) }}</li>{% endif %}
+        </ul>
+        {% endif %}
+    </div>
+    {%- endmacro %}
+    {% macro render_general(node, highlighted_id) -%}
+    <div class="tree-node-wrap">
+        <span class="tree-node{% if node.id == highlighted_id %} is-match{% endif %}">{{ node.value }}</span>
+        {% if node.children %}
+        <ul class="tree-children general-children">
+            {% for child in node.children %}<li class="tree-branch">{{ render_general(child, highlighted_id) }}</li>{% endfor %}
+        </ul>
+        {% endif %}
+    </div>
+    {%- endmacro %}
+    <a class="skip-link" href="#main">Skip to content</a>
+    <nav class="site-nav" aria-label="Main navigation">
+        <a class="nav-brand" href="/" aria-label="Portfolio home"><span class="brand-mark">D</span><span>DAVID<span class="brand-muted">.DEV</span></span></a>
+        <div class="nav-links"><a href="/">Overview</a><a href="/profile">Profile</a><a class="active" href="/works" aria-current="page">Works</a><a href="/contact">Contact</a></div>
+        <a class="nav-status" href="/works"><span class="status-dot"></span> COURSEWORK / TREES</a>
+    </nav>
+    <main id="main" class="page-shell exercise-main">
+        <header class="exercise-heading">
+            <a class="exercise-back" href="{{ url_for('pages.works') }}#exercises">← BACK TO EXERCISES</a>
+            <div class="eyebrow"><span class="eyebrow-line"></span> LAB / 07 · TREE STRUCTURES</div>
+            <h1>Tree <span>visualizer.</span></h1>
+            <p>Build a binary tree by choosing a parent and side, create an expression tree from an infix expression, make a general tree, or insert values into a binary search tree.</p>
+        </header>
+        <section class="tool-panel tree-panel" aria-label="Tree builder and search">
+            <div class="tool-toolbar">
+                <div class="tool-tabs" aria-label="Choose tree type">
+                    <form method="post">
+                        <input type="hidden" name="state" value="{{ state_json }}">
+                        <input type="hidden" name="action" value="mode">
+                        <input type="hidden" name="new_mode" value="bst">
+                        <button class="tool-tab{% if mode == 'bst' %} is-active{% endif %}" type="submit" aria-pressed="{{ 'true' if mode == 'bst' else 'false' }}">BINARY SEARCH TREE</button>
+                    </form>
+                    <form method="post">
+                        <input type="hidden" name="state" value="{{ state_json }}">
+                        <input type="hidden" name="action" value="mode">
+                        <input type="hidden" name="new_mode" value="general">
+                        <button class="tool-tab{% if mode == 'general' %} is-active{% endif %}" type="submit" aria-pressed="{{ 'true' if mode == 'general' else 'false' }}">GENERAL TREE</button>
+                    </form>
+                    <form method="post">
+                        <input type="hidden" name="state" value="{{ state_json }}">
+                        <input type="hidden" name="action" value="mode">
+                        <input type="hidden" name="new_mode" value="binary">
+                        <button class="tool-tab{% if mode == 'binary' %} is-active{% endif %}" type="submit" aria-pressed="{{ 'true' if mode == 'binary' else 'false' }}">BINARY TREE</button>
+                    </form>
+                    <form method="post">
+                        <input type="hidden" name="state" value="{{ state_json }}">
+                        <input type="hidden" name="action" value="mode">
+                        <input type="hidden" name="new_mode" value="expression">
+                        <button class="tool-tab{% if mode == 'expression' %} is-active{% endif %}" type="submit" aria-pressed="{{ 'true' if mode == 'expression' else 'false' }}">EXPRESSION TREE</button>
+                    </form>
+                </div>
+                <form method="post">
+                    <input type="hidden" name="state" value="{{ state_json }}">
+                    <input type="hidden" name="mode" value="{{ mode }}">
+                    <button class="button-quiet" type="submit" name="action" value="clear">Clear tree</button>
+                </form>
+            </div>
+            <div class="tree-controls">
+                {% if mode == 'expression' %}
+                <form class="tool-input-row" method="post">
+                    <input type="hidden" name="state" value="{{ state_json }}">
+                    <input type="hidden" name="mode" value="{{ mode }}">
+                    <input type="hidden" name="action" value="build_expression">
+                    <label class="sr-only" for="tree-expression">Arithmetic expression</label>
+                    <input id="tree-expression" name="value" type="text" maxlength="200" autocomplete="off" placeholder="e.g. (a + b) * 3 - c / 2" required>
+                    <button type="submit">Build tree</button>
+                </form>
+                {% else %}
+                <form class="tool-input-row" method="post">
+                    <input type="hidden" name="state" value="{{ state_json }}">
+                    <input type="hidden" name="mode" value="{{ mode }}">
+                    <input type="hidden" name="action" value="add">
+                    <label class="sr-only" for="tree-value">Node value</label>
+                    <input id="tree-value" name="value" type="text" maxlength="24" autocomplete="off" placeholder="{% if mode == 'bst' %}Enter a number...{% else %}Enter a node value...{% endif %}" required>
+                    {% if mode == 'general' and state.general %}
+                    <label class="sr-only" for="tree-parent">Parent node</label>
+                    <select id="tree-parent" name="parent_id">
+                        {% for node, depth in general_nodes %}<option value="{{ node.id }}">{{ "— " * depth }}{{ node.value }}</option>{% endfor %}
+                    </select>
+                    {% endif %}
+                    {% if mode == 'binary' and state.binary %}
+                    <label class="sr-only" for="binary-position">Parent and child position</label>
+                    <select id="binary-position" name="position" required>
+                        {% for node, depth, side in binary_slots %}<option value="{{ node.id }}:{{ side }}">{{ "— " * depth }}{{ node.value }} · {{ side|title }}</option>{% endfor %}
+                    </select>
+                    {% endif %}
+                    <button type="submit">{% if mode == 'general' or mode == 'binary' %}{% if state[mode] %}Add child{% else %}Create root{% endif %}{% else %}Insert number{% endif %}</button>
+                </form>
+                {% endif %}
+                <form class="tool-input-row tree-search-row" method="post">
+                    <input type="hidden" name="state" value="{{ state_json }}">
+                    <input type="hidden" name="mode" value="{{ mode }}">
+                    <input type="hidden" name="action" value="search">
+                    <label class="sr-only" for="tree-search-value">Value to search</label>
+                    <input id="tree-search-value" name="value" type="text" maxlength="24" autocomplete="off" placeholder="Value to search..." required>
+                    <button type="submit">Search</button>
+                </form>
+            </div>
+            <div class="tree-help-panel" aria-label="Tree instructions">
+            {% if mode in ('bst', 'binary', 'expression') %}
+            <p><strong>TRAVERSALS</strong><span>Visit every node in a different order: inorder (left, node, right), preorder (node, left, right), and postorder (left, right, node).</span></p>
+            {% endif %}
+            {% if mode == 'general' %}<p><strong>ADDING NODES</strong><span>Create the root first, then choose which existing node should be the new node’s parent.</span></p>{% endif %}
+            {% if mode == 'bst' %}<p><strong>ADDING NODES</strong><span>Smaller numbers go left; larger numbers go right. For example, with root 123, enter 150 to add a node on the right.</span></p>{% endif %}
+            {% if mode == 'binary' %}<p><strong>ADDING NODES</strong><span>Use letters or numbers. Choose a parent and whether the new node is its left or right child.</span></p>{% endif %}
+            {% if mode == 'expression' %}<p><strong>BUILDING AN EXPRESSION TREE</strong><span>Enter an infix arithmetic expression. Operators become parent nodes, and operands become leaves. Example: a + b * c.</span></p>{% endif %}
+            </div>
+            {% if mode in ('bst', 'binary', 'expression') %}
+            <div class="operation-row tree-traversals" aria-label="Binary tree traversals">
+                {% for order in ['inorder', 'preorder', 'postorder'] %}
+                <form method="post">
+                    <input type="hidden" name="state" value="{{ state_json }}">
+                    <input type="hidden" name="mode" value="{{ mode }}">
+                    <button type="submit" name="action" value="traverse_{{ order }}">{{ order|title }} traversal</button>
+                </form>
+                {% endfor %}
+            </div>
+            {% endif %}
+            <p class="tool-status{% if traversal_result %} traversal-result{% endif %}" role="status" aria-live="polite">{{ status }}</p>
+            <div class="tree-stage" aria-label="Tree contents">
+                <div class="tree-layout">
+                {% if mode == 'bst' and state.bst %}{{ render_bst(state.bst, highlighted_id) }}
+                {% elif mode in ('binary', 'expression') and state[mode] %}{{ render_binary(state[mode], highlighted_id) }}
+                {% elif mode == 'general' and state.general %}{{ render_general(state.general, highlighted_id) }}
+                {% else %}<span class="structure-empty">TREE IS EMPTY</span>{% endif %}
+                </div>
+            </div>
+            <div class="tree-legend"><span><i class="legend-node"></i> Current node</span><span><i class="legend-node legend-match"></i> Search match</span><span>{% if mode == 'general' %}Choose a parent node when adding a child{% elif mode == 'binary' %}Choose a parent and child side{% elif mode == 'expression' %}Operators are parents; operands are children{% else %}Smaller values go left · larger values go right{% endif %}</span></div>
+        </section>
+    </main>
+    <footer class="site-footer page-shell"><a class="nav-brand" href="/"><span class="brand-mark">D</span><span>DAVID<span class="brand-muted">.DEV</span></span></a><span>COMPUTER ENGINEERING STUDENT · PUP STA. MESA</span><a href="#main">BACK TO TOP ↑</a></footer>
+</body>
+</html>

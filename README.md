@@ -19,7 +19,7 @@ A personal Flask portfolio for David Anthony P. Cruz, a second-year Computer Eng
 - **Assignment Tracker**: A team-built Python/Tkinter desktop project for assignments, deadlines, a calendar, and reminders, using MySQL. [View the source repository](https://github.com/Davidredemption/OOP-FINAL-PROJECT).
 - **FaceCheck Attendance**: A team prototype exploring face scanning and screenshot capture for an attendance workflow. It is an early prototype, not a production attendance or identity-verification system; source code is not currently available.
 - **Works page** (`/works`): Features the two team projects first, followed by separately labeled interactive classroom exercises.
-- **Classroom exercises**: String conversion, circle and triangle area calculators, and a linked-list manager are available from the Works page.
+- **Classroom exercises**: String conversion, circle and triangle area calculators, a linked-list manager, a queue/deque visualizer, an infix-to-postfix converter, binary search, binary, expression, and general tree visualizers, and a sorting lab are available from the Works page.
 
 ### 4. **Contact Page**
 - Email and phone links, Mandaluyong City location, and GitHub profile
@@ -35,7 +35,17 @@ A personal Flask portfolio for David Anthony P. Cruz, a second-year Computer Eng
 
 ```
 Flask_intro_2026/
-├── app.py                    # Main Flask application
+├── app.py                    # Flask app factory entry and route registration
+├── routes/
+│   ├── __init__.py           # Imports and registers route blueprints
+│   ├── pages.py              # Home, profile, works, and contact pages
+│   ├── calculators.py        # String and area exercises
+│   ├── structures.py         # Linked list, queue/deque, and tree routes
+│   ├── tree_logic.py         # Tree validation, insertion, and search
+│   ├── expressions.py        # Infix-to-postfix converter route
+│   ├── expression_logic.py   # Infix expression parsing and conversion
+│   ├── sorting.py            # Sorting lab route and benchmark
+│   └── sorting_logic.py      # Sorting algorithms and visualizer steps
 ├── static/
 │   ├── style.css            # Shared visual system and responsive styling
 │   ├── script.js            # Scroll reveal animation
@@ -48,7 +58,13 @@ Flask_intro_2026/
 │   ├── touppercase.html     # String converter
 │   ├── circle.html          # Circle area calculator
 │   ├── triangle.html        # Triangle area calculator
-│   └── linkedlist.html      # Linked list manager
+│   ├── linkedlist.html      # Linked list manager
+│   ├── queue_deque.html     # Queue and deque visualizer
+│   ├── infix_postfix.html   # Infix-to-postfix converter
+│   ├── tree_visualizer.html # Binary, expression, and general tree visualizer
+│   └── sorting_lab.html     # Sorting benchmarks and visualizer
+├── licenses/
+│   └── GSAUC3-Algorithm_visualizer-MIT.txt # Upstream sorting code license
 └── README.md                # This file
 ```
 
@@ -133,6 +149,31 @@ To add a new programming project:
 - Clear the entire list
 - Educational explanation of linked list concepts
 
+### Queue and Deque Visualizer (`/works/queue-deque`)
+- Switch between a FIFO queue and a double-ended queue
+- Enqueue, dequeue from the front, and add or remove values at either end of a deque
+
+### Infix-to-Postfix Converter (`/works/infix-postfix`)
+- Convert numbers and variable names with `+`, `-`, `*`, `/`, `^`, and parentheses
+- Applies precedence, right-associative exponentiation, and unary plus/minus
+- Reports unsupported characters, malformed expressions, and unmatched parentheses
+
+### Sorting Lab (`/works/sorting-lab`)
+- Compare bubble, selection, insertion, and merge sort using Python's `timeit`
+- Generate a chosen quantity of random whole numbers from 1 to 100
+- Visualize the selected algorithm step by step
+- Sorting implementations are adapted from [Rajarshi Banerjee's Algorithm Visualizer](https://github.com/GSAUC3/Algorithm_visualizer), under the MIT License
+
+### Tree Visualizer (`/works/tree-visualizer`)
+- Create and search a binary search tree with numeric values
+- Create a binary tree with letters or numbers by choosing each node's parent and left/right side
+- Build an arithmetic expression tree directly from an infix expression
+- Run inorder, preorder, and postorder traversals on binary and expression trees
+- Create a general tree by choosing a parent for each added child
+- Highlights a found node and displays the search path
+
+Queue, deque, expression, and tree operations are handled by Flask. The browser only submits standard HTML forms and displays the returned results.
+
 ## Responsive Design
 
 The portfolio is fully responsive and works on:
@@ -148,6 +189,7 @@ CSS media queries ensure optimal viewing on all screen sizes.
 - **Frontend**: HTML5, CSS3, Jinja2 templating
 - **Styling**: Custom CSS with gradients and animations
 - **Responsive Design**: CSS Flexbox and Grid
+- **Backend organization**: Flask Blueprints grouped by feature in `routes/`
 
 ## Best Practices
 

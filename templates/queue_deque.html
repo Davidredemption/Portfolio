@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Queue &amp; Deque Visualizer // David Anthony P. Cruz</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="home-page exercise-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <nav class="site-nav" aria-label="Main navigation">
+        <a class="nav-brand" href="/" aria-label="Portfolio home"><span class="brand-mark">D</span><span>DAVID<span class="brand-muted">.DEV</span></span></a>
+        <div class="nav-links"><a href="/">Overview</a><a href="/profile">Profile</a><a class="active" href="/works" aria-current="page">Works</a><a href="/contact">Contact</a></div>
+        <a class="nav-status" href="/works"><span class="status-dot"></span> COURSEWORK / DATA STRUCTURES</a>
+    </nav>
+    <main id="main" class="page-shell exercise-main">
+        <header class="exercise-heading">
+            <a class="exercise-back" href="{{ url_for('pages.works') }}#exercises">← BACK TO EXERCISES</a>
+            <div class="eyebrow"><span class="eyebrow-line"></span> LAB / 05 · DATA STRUCTURES</div>
+            <h1>Queue <span>&amp; deque.</span></h1>
+            <p>A queue follows first-in, first-out order. A deque (double-ended queue) lets you add and remove values at both ends.</p>
+        </header>
+        <section class="tool-panel" aria-label="Queue and deque controls">
+            <div class="tool-toolbar">
+                <div class="tool-tabs" aria-label="Choose data structure">
+                    <form method="post">
+                        <input type="hidden" name="state" value="{{ state_json }}">
+                        <input type="hidden" name="action" value="mode">
+                        <input type="hidden" name="new_mode" value="queue">
+                        <button class="tool-tab{% if mode == 'queue' %} is-active{% endif %}" type="submit" aria-pressed="{{ 'true' if mode == 'queue' else 'false' }}">QUEUE / FIFO</button>
+                    </form>
+                    <form method="post">
+                        <input type="hidden" name="state" value="{{ state_json }}">
+                        <input type="hidden" name="action" value="mode">
+                        <input type="hidden" name="new_mode" value="deque">
+                        <button class="tool-tab{% if mode == 'deque' %} is-active{% endif %}" type="submit" aria-pressed="{{ 'true' if mode == 'deque' else 'false' }}">DEQUE / BOTH ENDS</button>
+                    </form>
+                </div>
+                <form method="post">
+                    <input type="hidden" name="state" value="{{ state_json }}">
+                    <input type="hidden" name="mode" value="{{ mode }}">
+                    <button class="button-quiet" type="submit" name="action" value="clear">Clear values</button>
+                </form>
+            </div>
+            <form class="tool-input-row queue-action-form" method="post">
+                <input type="hidden" name="state" value="{{ state_json }}">
+                <input type="hidden" name="mode" value="{{ mode }}">
+                <label class="sr-only" for="queue-value">Value to add</label>
+                <input id="queue-value" name="value" type="text" maxlength="32" autocomplete="off" placeholder="Enter a value to add...">
+                {% if mode == 'queue' %}
+                <button type="submit" name="action" value="enqueue">Enqueue</button>
+                {% else %}
+                <button type="submit" name="action" value="add_front">Add to front</button>
+                <button type="submit" name="action" value="add_back">Add to back</button>
+                {% endif %}
+                <button class="button-quiet" type="submit" name="action" value="remove_front">Remove front</button>
+                {% if mode == 'deque' %}
+                <button class="button-quiet" type="submit" name="action" value="remove_back">Remove back</button>
+                {% endif %}
+            </form>
+            <p class="tool-status" role="status" aria-live="polite">{{ status }}</p>
+            <div class="structure-stage">
+                <div class="structure-labels"><span>FRONT</span><span>BACK</span></div>
+                <div class="queue-visual" aria-label="Queue contents" role="list">
+                    {% if items %}
+                        {% for item in items %}
+                        <div class="queue-item" role="listitem"><span class="queue-item-index">{{ "%02d"|format(loop.index) }}</span><strong>{{ item }}</strong></div>
+                        {% endfor %}
+                    {% else %}
+                    <span class="structure-empty">NO VALUES YET</span>
+                    {% endif %}
+                </div>
+            </div>
+            <p class="tool-hint">{% if mode == 'queue' %}Items leave from the front in the same order they were added.{% else %}A deque supports adding and removing values at either end.{% endif %}</p>
+        </section>
+    </main>
+    <footer class="site-footer page-shell"><a class="nav-brand" href="/"><span class="brand-mark">D</span><span>DAVID<span class="brand-muted">.DEV</span></span></a><span>COMPUTER ENGINEERING STUDENT · PUP STA. MESA</span><a href="#main">BACK TO TOP ↑</a></footer>
+</body>
+</html>

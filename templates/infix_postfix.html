@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infix to Postfix Converter // David Anthony P. Cruz</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="home-page exercise-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <nav class="site-nav" aria-label="Main navigation">
+        <a class="nav-brand" href="/" aria-label="Portfolio home"><span class="brand-mark">D</span><span>DAVID<span class="brand-muted">.DEV</span></span></a>
+        <div class="nav-links"><a href="/">Overview</a><a href="/profile">Profile</a><a class="active" href="/works" aria-current="page">Works</a><a href="/contact">Contact</a></div>
+        <a class="nav-status" href="/works"><span class="status-dot"></span> COURSEWORK / EXPRESSIONS</a>
+    </nav>
+    <main id="main" class="page-shell exercise-main">
+        <header class="exercise-heading">
+            <a class="exercise-back" href="{{ url_for('pages.works') }}#exercises">← BACK TO EXERCISES</a>
+            <div class="eyebrow"><span class="eyebrow-line"></span> LAB / 06 · EXPRESSION CONVERSION</div>
+            <h1>Infix <span>to postfix.</span></h1>
+            <p>Enter an expression in the usual infix form. The converter applies parentheses and operator precedence to produce postfix notation.</p>
+        </header>
+        <section class="tool-panel converter-panel" aria-label="Infix-to-postfix converter">
+            <form method="post">
+                <label class="tool-label" for="infix-expression">INFIX EXPRESSION</label>
+                <div class="tool-input-row">
+                    <input id="infix-expression" name="expression" type="text" maxlength="200" autocomplete="off" placeholder="e.g. (a + b) * 3 - c / 2" value="{{ expression }}" required>
+                    <button type="submit">Convert</button>
+                </div>
+            </form>
+            {% if error %}<div class="converter-error" role="alert">{{ error }}</div>{% endif %}
+            {% if postfix %}
+            <div class="conversion-result" aria-live="polite">
+                <div><span class="tool-label">POSTFIX EXPRESSION</span><output>{{ postfix|join(' ') }}</output></div>
+                <div><span class="tool-label">TOKEN ORDER</span><output>{{ postfix|join(' → ') }}</output></div>
+            </div>
+            {% endif %}
+            <div class="operator-guide">
+                <span class="tool-label">SUPPORTED OPERATORS</span>
+                <p><code>^</code> power · <code>*</code> multiply · <code>/</code> divide · <code>+</code> add · <code>-</code> subtract · <code>( )</code> parentheses</p>
+                <p>Operands can be numbers (including decimals) or variable names. Unary plus and minus are supported.</p>
+            </div>
+        </section>
+    </main>
+    <footer class="site-footer page-shell"><a class="nav-brand" href="/"><span class="brand-mark">D</span><span>DAVID<span class="brand-muted">.DEV</span></span></a><span>COMPUTER ENGINEERING STUDENT · PUP STA. MESA</span><a href="#main">BACK TO TOP ↑</a></footer>
+</body>
+</html>

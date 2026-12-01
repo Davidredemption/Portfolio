@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorting Lab // David Anthony P. Cruz</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='sorting_visualizer.js') }}" defer></script>
+</head>
+<body class="home-page exercise-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <nav class="site-nav" aria-label="Main navigation">
+        <a class="nav-brand" href="/" aria-label="Portfolio home"><span class="brand-mark">D</span><span>DAVID<span class="brand-muted">.DEV</span></span></a>
+        <div class="nav-links"><a href="/">Overview</a><a href="/profile">Profile</a><a class="active" href="/works" aria-current="page">Works</a><a href="/contact">Contact</a></div>
+        <a class="nav-status" href="/works"><span class="status-dot"></span> COURSEWORK / SORTING</a>
+    </nav>
+    <main id="main" class="page-shell exercise-main">
+        <header class="exercise-heading">
+            <a class="exercise-back" href="{{ url_for('pages.works') }}#exercises">← BACK TO EXERCISES</a>
+            <div class="eyebrow"><span class="eyebrow-line"></span> LAB / 08 · SORTING ALGORITHMS</div>
+            <h1>Sorting <span>lab.</span></h1>
+            <p>Choose how many random numbers to sort, compare the algorithms’ run times, then watch the selected algorithm.</p>
+        </header>
+        <section class="tool-panel sorting-panel" aria-label="Sorting benchmark and visualizer">
+            <form method="post">
+                <div class="sorting-controls">
+                    <div class="sorting-count-control">
+                        <label for="sorting-amount">NUMBER COUNT</label>
+                        <div class="sorting-range-control">
+                            <input id="sorting-amount" name="amount" type="range" min="1" max="100" value="{{ amount }}">
+                            <output id="sorting-amount-value" for="sorting-amount">{{ amount }}</output>
+                        </div>
+                    </div>
+                    <label class="sr-only" for="sorting-algorithm">Algorithm to visualize</label>
+                    <select id="sorting-algorithm" name="algorithm">
+                        {% for key, name in algorithms.items() %}
+                        <option value="{{ key }}"{% if algorithm == key %} selected{% endif %}>Visualize {{ name }}</option>
+                        {% endfor %}
+                    </select>
+                    <button type="submit" name="action" value="sort">Sort &amp; compare</button>
+                </div>
+            </form>
+
+            {% if notice %}<p class="sorting-notice" role="status">{{ notice }}</p>{% endif %}
+            {% if error %}<p class="converter-error" role="alert">{{ error }}</p>{% endif %}
+            {% if sorted_values is not none %}
+            <section class="sorting-output" aria-label="Sort results">
+                <div class="sorting-benchmark">
+                    <h2>Time comparison</h2>
+                    <p>Median time in seconds per sort across 3 measurements of 100 runs each. Each run starts with a fresh copy of the input.</p>
+                    <div class="sorting-table-wrap">
+                        <table>
+                            <thead><tr><th>Algorithm</th><th>Average time</th></tr></thead>
+                            <tbody>
+                                {% for timing in timings %}
+                                <tr><th scope="row">{{ timing.name }}</th><td>{{ "%.8f"|format(timing.milliseconds / 1000) }} s</td></tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <section class="sorting-visualizer" aria-label="Sorting animation">
+                    <div class="sorting-visualizer-heading">
+                        <div><span class="tool-label">VISUALIZER</span><h2>{{ algorithms[algorithm] }}</h2></div>
+                        <span id="sorting-step" class="sorting-step"></span>
+                    </div>
+                    <div id="sorting-bars" class="sorting-bars" role="img" aria-label="Animated sorting bars"></div>
+                    <div class="sorting-legend" aria-label="Bar color legend">
+                        <span><i class="sorting-legend-swatch is-unsorted"></i>Not sorted yet</span>
+                        <span><i class="sorting-legend-swatch is-sorted"></i>Sorted portion</span>
+                        <span><i class="sorting-legend-swatch is-active"></i>Being compared</span>
+                    </div>
+                    <div class="sorting-playback">
+                        <button id="sorting-play" type="button">Play</button>
+                        <button id="sorting-reset" type="button">Reset</button>
+                        <label for="sorting-speed">Speed</label>
+                        <select id="sorting-speed">
+                            <option value="500">Slow</option>
+                            <option value="180" selected>Normal</option>
+                            <option value="60">Fast</option>
+                        </select>
+                    </div>
+                    <script id="sorting-steps" type="application/json">{{ steps_json|safe }}</script>
+                </section>
+            </section>
+            {% endif %}
+
+            <div class="sorting-notes">
+                <p><strong>How timing works</strong><span>Python’s timeit tool measures each algorithm on the same input. Times vary by computer and input, so use them as a comparison, not a guaranteed speed.</span></p>
+                <p><strong>Algorithm idea</strong><span>Bubble compares neighbors, selection finds the smallest remaining value, insertion places each value into its sorted position, and merge splits and combines sorted groups.</span></p>
+            </div>
+            <footer class="sorting-credit">
+                Adapted from <a href="https://github.com/GSAUC3/Algorithm_visualizer" target="_blank" rel="noopener noreferrer">Rajarshi Banerjee’s Sorting Algorithm Visualizer</a>.
+                Licensed under the MIT License. See the included license notice.
+            </footer>
+        </section>
+    </main>
+    <footer class="site-footer page-shell"><a class="nav-brand" href="/"><span class="brand-mark">D</span><span>DAVID<span class="brand-muted">.DEV</span></span></a><span>COMPUTER ENGINEERING STUDENT · PUP STA. MESA</span><a href="#main">BACK TO TOP ↑</a></footer>
+</body>
+</html>
